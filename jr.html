@@ -256,6 +256,7 @@ function applyAuto(d) {
   b.W9.comm.forEach((c) => { if (!d.W9.rows.some((x) => x.name === c.name)) d.W9.rows.push({ name: c.name, as: c.as, on: false, count: '', doc: '' }); });
   d.W9.rows.forEach((x) => {
     const c = b.W9.comm.find((y) => y.name === x.name); const f = c && c.found ? c.found : [];
+    if (c && c.ok && !f.length && !x.touched && (x.auto || (!x.count && !x.doc))) { x.count = c.ok.count; x.doc = c.ok.doc; x.on = true; x.auto = true; }  // 교무기획부 인정(11/30)
     if (f.length && !x.touched && (x.auto || (!x.count && !x.doc))) {
       x.count = String(f.length); x.doc = f.map((m) => m.docs.map((n) => '구월중학교-' + n).join('/')).join(', '); x.on = f.length >= 3; x.auto = true;
     }
@@ -405,13 +406,13 @@ function itemHtml(id) {
     return `<div class="it">${head}<div class="tsum" id="p2sum"></div>
       <div class="tlist-h">나이스 직무연수 이수 내역 <small>${L.length}건 · 2026. 1. 1.~11. 30. 종료 · 자격·기타연수 제외</small></div><ol class="tlist">${rows}</ol>
       <p class="basis"><b>수강 중인 연수는 11. 30.(월)까지 이수를 마쳐 주세요.</b></p>${detailHtml(id)}
-      <div class="sub">나이스에 없는 연수(아직 안 올라간 연수 포함) — 이수증은 아래 「증빙 파일」에 올려 주세요</div>${ex}<button type="button" class="mini add" id="exAdd">+ 연수 추가</button> ${fixAll(id)}</div>`;
+      <div class="sub">나이스에 없는 연수(아직 안 올라간 연수, 2026. 1~2월에 이수한 연수 포함) — 이수증은 아래 「증빙 파일」에 올려 주세요</div>${ex}<button type="button" class="mini add" id="exAdd">+ 연수 추가</button> ${fixAll(id)}</div>`;
   }
   if (id === 'W6') return `<div class="it">${head}<p class="basis" id="w6note"></p>${detailHtml(id)}${fixAll(id)}</div>`;
   if (id === 'W9') {
     const mine = b.comm.map((c) => c.name);
     if (!d.W9.rows.length) d.W9.rows = b.comm.map((c) => ({ name: c.name, as: c.as, on: false, count: '', doc: '' }));
-    const fnd = (nm) => { const c = b.comm.find((y) => y.name === nm); return c && c.found && c.found.length ? `<div class="found">내부기안에 선생님 이름이 나온 회의 <b>${c.found.length}회</b>: ${c.found.map((f) => (f.date ? f.date.slice(5).replace('-', '/') + ' ' : '') + f.docs.map((x) => '구월중학교-' + x).join('/')).join(', ')} — 참석 추정, 실제 참석 횟수로 적어 주세요</div>` : ''; };
+    const fnd = (nm) => { const c = b.comm.find((y) => y.name === nm); if (c && c.ok) return `<div class="found">${esc(c.ok.note)}</div>`; return c && c.found && c.found.length ? `<div class="found">내부기안에 선생님 이름이 나온 회의 <b>${c.found.length}회</b>: ${c.found.map((f) => (f.date ? f.date.slice(5).replace('-', '/') + ' ' : '') + f.docs.map((x) => '구월중학교-' + x).join('/')).join(', ')} — 참석 추정, 실제 참석 횟수로 적어 주세요</div>` : ''; };
     const rows = d.W9.rows.map((x, i) => `<div class="cmrow"><label class="chk"><input type="checkbox" data-cm="${i}" data-k="on" ${x.on ? 'checked' : ''}> <b>${esc(x.name)}</b> ${x.as ? `<small>명단상: ${esc(x.as)}</small>` : (b.comm.some((y) => y.name === x.name) ? '<small>내부기안에서 찾음</small>' : '<small>직접 추가</small>')}</label>${fnd(x.name)}${x.auto ? '<span class="autotag">횟수·근거 자동 채움(3회 이상이면 체크됨) — 실제 참석과 다르면 고쳐 주세요</span>' : ''}
       <div class="grid2"><input type="number" min="0" data-cm="${i}" data-k="count" placeholder="참석 횟수" value="${esc(x.count)}"><input type="text" data-cm="${i}" data-k="doc" placeholder="근거(회의록 문서번호 등)" value="${esc(x.doc)}"></div></div>`).join('');
     const others = ST.meta.comm.filter((c) => !d.W9.rows.some((x) => x.name === c));
