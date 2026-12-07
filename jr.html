@@ -322,7 +322,19 @@ function render() {
 }
 // 12/1 08:30 전에는 조회만(입력·저장·제출·내려받기 막음) — 11/26
 const isPreview = () => !!(ST && ST.openAt && Date.now() < ST.openAt);
+// 정량 마감 뒤: 정량 점수·증빙은 조회만, 자기실적평가서는 작성·제출, 두 파일 내려받기는 계속 — 12/7
+const isQLocked = () => !!(ST && ST.deadline && Date.now() >= ST.deadline);
+const isSrEnded = () => !!(ST && ST.srDeadline && Date.now() >= ST.srDeadline);
+function lockAfterDeadline() {
+  document.querySelectorAll('#areas input, #areas textarea, #areas select, #areas button, #fileCard input, #fileCard button').forEach((el) => { el.disabled = true; });
+  if (isSrEnded()) {
+    document.querySelectorAll('#srCard input, #srCard textarea, #bSave, #bSubmit').forEach((el) => { el.disabled = true; });
+    return msg('mSave', '제출 마감이 지났어요. 아래 단추로 정량평가표(엑셀)·자기실적평가서(한글)를 내려받을 수 있어요.', 'info');
+  }
+  msg('mSave', '정량평가 점수 입력은 마감되어 고칠 수 없어요(조회만). 자기실적평가서는 지금도 작성·임시 저장·제출할 수 있고, 아래 단추로 정량평가표(엑셀)·자기실적평가서(한글)를 내려받을 수 있어요.', 'info');
+}
 function lockPreview() {
+  if (isQLocked()) return lockAfterDeadline();
   if (!isPreview()) return;
   document.querySelectorAll('#main input, #main textarea, #main select, #main button').forEach((el) => {
     if (el.matches('[data-ovt]') || el.id === 'exAdd') { el.disabled = false; el.onclick = () => previewPop(el.dataset.ovt === 'P2' || el.id === 'exAdd'); return; }
@@ -496,7 +508,7 @@ async function login(nid) {
   if (!l.ok) return l;
   const x = l.result;
   if (!x.base) return { ok: false, error: 'nobase' };
-  ST = { name: x.name, type: x.type, base: x.base, meta: x.meta || {}, work: x.work, status: x.status, savedAt: x.savedAt, submittedAt: x.submittedAt, deadline: x.deadline, openAt: x.openAt,
+  ST = { name: x.name, type: x.type, base: x.base, meta: x.meta || {}, work: x.work, status: x.status, savedAt: x.savedAt, submittedAt: x.submittedAt, deadline: x.deadline, srDeadline: x.srDeadline, openAt: x.openAt,
     data: Object.assign(newData(), x.data || {}), sr: x.sr || Object.assign({}, x.base.sr, { open: '', stu: '', par: '', etc: '' }) };
   applyAuto(ST.data);
   if (!x.sr && ST.data.L9.on) ST.sr.open = `전문적학습공동체 공개수업 1회(${ST.data.L9.date})`;
@@ -504,6 +516,10 @@ async function login(nid) {
 }
 function validate(submit) {
   const d = ST.data, s = ST.sr, bad = [];
+  if (isQLocked()) {
+    if (submit) { SRT.forEach(([k, t]) => { if (k !== 'cr' && !(s[k] || '').trim()) bad.push(`자기실적평가서 — ${t}`); }); SRE.forEach(([k, t]) => { if (!s[k]) bad.push(`자기 평가 — ${t}`); }); }
+    return bad;
+  }
   B('L1').sems.forEach((x) => { const v = d.L1['h' + x.sem]; if (x.need && (v === undefined || v === '')) bad.push(`${x.sem}학기 주당 수업시수`); });
   if (d.ov.L1 && d.ov.L1.on && !(d.L1.reason || '').trim()) bad.push('수업시수를 고친 사유');
   Object.entries(d.ov).forEach(([id, o]) => { if (id !== 'L1' && o.on && !(o.reason || '').trim()) bad.push(`${TITLE[id]} — 고친 사유`); });
@@ -520,6 +536,7 @@ function validate(submit) {
 }
 async function save(submit) {
   if (isPreview()) return lockPreview();
+  if (isQLocked() && isSrEnded()) return lockAfterDeadline();
   msg('mSave', '');
   const bad = validate(submit);
   if (bad.length && submit) return msg('mSave', '아래 칸을 채워 주세요: ' + bad.slice(0, 8).join(' · ') + (bad.length > 8 ? ` 외 ${bad.length - 8}개` : ''));
@@ -528,12 +545,13 @@ async function save(submit) {
   b1.disabled = b2.disabled = false;
   if (!r.ok) { if (['token', 'expired'].includes(r.error)) { relogin(); } return msg('mSave', errText(r.error)); }
   Object.assign(ST, { status: r.result.status, savedAt: r.result.savedAt, submittedAt: r.result.submittedAt }); DIRTY = false;
-  render();
+  render(); if (isQLocked()) document.querySelectorAll('#bSave, #bSubmit').forEach((el) => { el.disabled = false; });
   msg('mSave', submit ? '제출했어요. 아래 단추로 두 파일을 받아 출력·서명해 주세요.' : '임시 저장했어요.' + (bad.length ? ` (제출 전에 채울 칸 ${bad.length}개)` : ''), 'ok');
 }
 function relogin() { show('login'); msg('mLogin', ERR.expired, 'info'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 async function upload() {
   if (isPreview()) return msg('mFile', ERR.jnotyet);
+  if (isQLocked()) return msg('mFile', '정량평가 마감이 지나 증빙 파일은 더 올릴 수 없어요.');
   const inp = $('fInput'), f = inp.files[0]; if (!f) return msg('mFile', '파일을 골라 주세요.');
   if (f.size > 10 * 1024 * 1024) return msg('mFile', ERR.toobig);
   msg('mFile', '올리는 중…', 'info');
@@ -659,8 +677,9 @@ $('fLogin').addEventListener('submit', async (e) => {
   $('nid').value = ''; show('login', false); show('main');
   if (r.result.again) { msg('mSave', '다시 로그인했어요. 저장을 눌러 주세요.', 'info'); return; }
   const dlt = ST.deadline ? new Date(ST.deadline) : null;
-  $('badge').textContent = dlt && Date.now() >= dlt ? '마감' : (isPreview() ? '미리 보기' : '입력 중'); $('badge').className = 'badge ' + (dlt && Date.now() >= dlt ? 'b-off' : (isPreview() ? 'b-wait' : 'b-open'));
-  $('period').textContent = isPreview() ? '입력·제출 12/1(화) 08:30 ~ 12/4(금) 17:00' : dlt ? `마감 ${dlt.getMonth() + 1}/${dlt.getDate()}(금) ${String(dlt.getHours()).padStart(2, '0')}:${String(dlt.getMinutes()).padStart(2, '0')}` : '';
+  const qEnd = dlt && Date.now() >= dlt;
+  $('badge').textContent = qEnd ? (isSrEnded() ? '마감' : '자기실적만 작성') : (isPreview() ? '미리 보기' : '입력 중'); $('badge').className = 'badge ' + (qEnd ? (isSrEnded() ? 'b-off' : 'b-wait') : (isPreview() ? 'b-wait' : 'b-open'));
+  $('period').textContent = qEnd ? '정량평가 마감(12/4 17:00) · 자기실적평가서는 작성·제출 가능' : isPreview() ? '입력·제출 12/1(화) 08:30 ~ 12/4(금) 17:00' : dlt ? `마감 ${dlt.getMonth() + 1}/${dlt.getDate()}(금) ${String(dlt.getHours()).padStart(2, '0')}:${String(dlt.getMinutes()).padStart(2, '0')}` : '';
   render();
 });
 $('bSave').onclick = () => save(false);
@@ -668,7 +687,7 @@ $('bSubmit').onclick = () => save(true);
 $('bXlsx').onclick = async () => { if (isPreview()) return lockPreview(); try { msg('mSave', ''); await makeXlsx(); } catch (e) { console.error(e); msg('mSave', '엑셀 파일을 만들지 못했어요. 새로 고침 후 다시 해 주세요.'); } };
 $('bHwpx').onclick = async () => { if (isPreview()) return lockPreview(); try { msg('mSave', ''); await makeHwpx(); } catch (e) { console.error(e); msg('mSave', '한글 파일을 만들지 못했어요. 새로 고침 후 다시 해 주세요.'); } };
 window.addEventListener('beforeunload', (e) => { if (DIRTY) { e.preventDefault(); e.returnValue = ''; } });
-setInterval(() => { if (!isPreview() && DIRTY && TOKEN && ST && !$('main').classList.contains('hidden')) save(false); }, 120000);
+setInterval(() => { if (!isPreview() && !(isQLocked() && isSrEnded()) && DIRTY && TOKEN && ST && !$('main').classList.contains('hidden')) save(false); }, 120000);
 if (isAdmin) { show('login', false); show('admin'); $('admLink').href = './jr.html'; $('admLink').textContent = '입력 화면'; $('fAdmin').addEventListener('submit', (e) => { e.preventDefault(); loadAdmin($('apw').value); }); $('badge').textContent = '관리자'; }
 else { $('badge').textContent = '로그인'; }
 
