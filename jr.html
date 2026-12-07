@@ -688,7 +688,31 @@ $('bXlsx').onclick = async () => { if (isPreview()) return lockPreview(); try { 
 $('bHwpx').onclick = async () => { if (isPreview()) return lockPreview(); try { msg('mSave', ''); await makeHwpx(); } catch (e) { console.error(e); msg('mSave', '한글 파일을 만들지 못했어요. 새로 고침 후 다시 해 주세요.'); } };
 window.addEventListener('beforeunload', (e) => { if (DIRTY) { e.preventDefault(); e.returnValue = ''; } });
 setInterval(() => { if (!isPreview() && !(isQLocked() && isSrEnded()) && DIRTY && TOKEN && ST && !$('main').classList.contains('hidden')) save(false); }, 120000);
-if (isAdmin) { show('login', false); show('admin'); $('admLink').href = './jr.html'; $('admLink').textContent = '입력 화면'; $('fAdmin').addEventListener('submit', (e) => { e.preventDefault(); loadAdmin($('apw').value); }); $('badge').textContent = '관리자'; }
+// ---------- 다면평가관리위원회 위원 조회 (jr.html?view=이름, 12/7) ----------
+const VIEW = new URLSearchParams(location.search).get('view');
+function viewLock() {
+  document.querySelectorAll('#main input, #main textarea, #main select, #main button').forEach((el) => { if (!['bXlsx', 'bHwpx'].includes(el.id)) el.disabled = true; });
+  ['bSave', 'bSubmit'].forEach((id) => { const e = $(id); if (e) e.style.display = 'none'; });
+  msg('mSave', '다면평가관리위원회 조회 화면이에요. 내용을 고칠 수 없어요.', 'info');
+}
+async function viewBoot() {
+  show('login', false); $('badge').textContent = '위원회 조회'; $('badge').className = 'badge b-wait';
+  $('period').textContent = '불러오는 중…';
+  const tok = localStorage.getItem('cmTok') || '';
+  const l = tok ? await call('cmview', { token: tok, name: VIEW }) : { ok: false, error: 'token' };
+  if (!l.ok) { $('period').textContent = ''; show('login'); return msg('mLogin', ['token', 'expired', 'notmember'].includes(l.error) ? '안건 의결 화면(han.gl/다면평가관리위)에서 위원 로그인을 한 뒤, 거기 있는 이름을 눌러 열어 주세요(로그인 1시간 유효).' : errText(l.error)); }
+  const x = l.result;
+  if (!x.base) { $('period').textContent = ''; show('login'); return msg('mLogin', '이 선생님의 정량평가 자료가 없어요.'); }
+  ST = { name: x.name, type: x.type, base: x.base, meta: x.meta || {}, work: x.work, status: x.status, savedAt: x.savedAt, submittedAt: x.submittedAt, deadline: x.deadline, srDeadline: x.srDeadline, openAt: x.openAt,
+    data: Object.assign(newData(), x.data || {}), sr: x.sr || Object.assign({}, x.base.sr, { open: '', stu: '', par: '', etc: '' }) };
+  applyAuto(ST.data);
+  if (!x.sr && ST.data.L9.on) ST.sr.open = `전문적학습공동체 공개수업 1회(${ST.data.L9.date})`;
+  document.title = `${x.name} — 정량평가 작성 내역(위원회 조회)`;
+  $('period').textContent = `다면평가관리위원회 조회 · ${x.name} 선생님 · 고칠 수 없음`;
+  show('main'); render(); viewLock();
+}
+if (VIEW) viewBoot();
+else if (isAdmin) { show('login', false); show('admin'); $('admLink').href = './jr.html'; $('admLink').textContent = '입력 화면'; $('fAdmin').addEventListener('submit', (e) => { e.preventDefault(); loadAdmin($('apw').value); }); $('badge').textContent = '관리자'; }
 else { $('badge').textContent = '로그인'; }
 
 </script>
