@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>다면평가관리위원회 안건 의결</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--sub:#5d6678;--line:#e1e5ec;--brand:#2453c7;--brand-ink:#fff;--soft:#eaf0fd;--ok:#1f8a4c;--okbg:#e6f5ec;--warn:#b25b00;--warnbg:#fff3e0;--bad:#c62828;--badbg:#fdecec}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e8ebf1;--sub:#a3abba;--line:#2c3340;--brand:#6f9bff;--brand-ink:#0d1220;--soft:#1f2a44;--ok:#5fd18f;--okbg:#14301f;--warn:#ffb35c;--warnbg:#33240f;--bad:#ff7b7b;--badbg:#3a1717}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:21px;margin:4px 0 6px;line-height:1.35;word-break:keep-all}
+.school{color:var(--sub);font-size:14px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px;font-size:14px;color:var(--sub)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.b-open{background:var(--okbg);color:var(--ok)}.b-wait{background:var(--warnbg);color:var(--warn)}.b-off{background:var(--badbg);color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.guide{white-space:pre-line;font-size:14.5px;color:var(--sub)}
+.vcard{border:2px solid var(--brand)}.vcard h2{font-size:18px;margin-bottom:12px;word-break:keep-all}
+.vcard .nidbox .pre{font-size:22px;padding:0 16px}.vcard #nid{font-size:22px;padding:14px 12px;letter-spacing:3px}
+.btn.big{padding:16px;font-size:18px}
+h2{font-size:17px;margin:0 0 12px}
+label.f{display:block;font-weight:600;margin:12px 0 6px;font-size:15px}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.hint{font-size:13px;color:var(--sub);margin-top:4px}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:16px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.row2{display:flex;gap:10px}.row2 .btn{margin-top:16px}
+.q{border-top:1px solid var(--line);padding:16px 0 4px}.q:first-of-type{border-top:0;padding-top:0}
+.q h3{font-size:16px;margin:0 0 4px;word-break:keep-all}
+.q .no{color:var(--brand);margin-right:4px}
+.req{color:var(--bad);font-size:13px;margin-left:4px}
+.q .desc{font-size:13.5px;color:var(--sub);margin:0 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--brand)}
+.opt.on{border-color:var(--brand);background:var(--soft)}
+.msg{padding:11px 13px;border-radius:10px;margin-top:12px;font-size:14.5px}
+.msg.err{background:var(--badbg);color:var(--bad)}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.info{background:var(--soft);color:var(--ink)}
+.sum dt{font-weight:700;font-size:14px;margin-top:10px}.sum dd{margin:2px 0 0;color:var(--sub);font-size:14.5px}
+.center{text-align:center}.big{font-size:44px;line-height:1}
+.hidden{display:none!important}
+footer{text-align:center;font-size:12.5px;color:var(--sub);margin-top:28px}
+footer a{color:var(--sub)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--brand)}
+.tl{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.last{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.nidbox{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.nidbox:focus-within{outline:2px solid var(--brand);outline-offset:1px}
+.nidbox .pre{display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:17px;color:var(--ink);background:var(--soft);border-right:1px solid var(--line)}
+.nidbox input{border:0;border-radius:0;outline:none!important;letter-spacing:2px}
+.opt .ot{display:block;flex:1;min-width:0}.opt .ot b{font-weight:600}
+.opt small{display:block;color:var(--sub);font-size:13px;line-height:1.5;margin-top:3px;word-break:keep-all}
+.opt input.custom{display:block;margin-top:8px;width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.opt input.custom:disabled{opacity:.45}
+.q .desc{white-space:pre-line}
+.pick-sel{display:block;width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.jbhead{margin:22px 0 4px;padding:12px 14px;border-radius:10px;background:var(--warnbg);font-size:13.5px;line-height:1.6;word-break:keep-all}.jbhead b{color:var(--warn)}.jbhead>b{display:block;font-size:15px;margin-bottom:4px}
+.grp{margin:10px 0 2px}.gk{font-size:13px;font-weight:700;color:var(--brand);margin:0 0 2px}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}@media(min-width:560px){.gopts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt.sm{padding:8px 9px;margin:3px 0;font-size:13.5px;gap:7px;align-items:center}.opt.sm input{margin-top:0;width:16px;height:16px}.opt.sm .ot{word-break:keep-all;line-height:1.35}
+.desc.cnt{font-weight:700;color:var(--brand)}
+.tabs{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}.tabs a{font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);text-decoration:none;background:var(--card)}.tabs a.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
+.pick-sel:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.q.grid .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+@media(min-width:560px){.q.grid .opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.q.grid .opt{padding:9px 10px;margin:4px 0}
+.q.grid .opt small{font-size:12px;margin-top:1px}
+.pick td,.pick th{padding:6px 6px;border-bottom:1px solid var(--line);font-size:14px;text-align:left;vertical-align:top}
+.pick{width:100%;border-collapse:collapse}.pick .warn{color:var(--warn);font-weight:700}
+.more{padding:0;overflow:hidden}
+.more summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:15.5px;color:var(--brand);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.more summary::-webkit-details-marker{display:none}
+.more summary .tap{flex:none;font-size:12.5px;font-weight:600;color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:1px 9px}
+.more summary .tap::after{content:'눌러서 보기'}.more[open] summary .tap::after{content:'접기'}
+.more[open] summary{border-bottom:1px solid var(--line)}
+.more-body{padding:4px 18px 16px;font-size:14.5px}
+.more-body h4{font-size:15px;margin:16px 0 6px}
+.more-body ul{margin:0;padding-left:18px}.more-body li{margin:4px 0}
+.more-body p{margin:6px 0}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.mini th,.mini td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.mini th{background:var(--bg);white-space:nowrap}.mini td.n{text-align:right;white-space:nowrap;font-weight:700}
+.mini tr.t th,.mini tr.t td{background:var(--soft)}
+.more .src{font-size:12.5px;color:var(--sub);margin-top:12px}
+.school{display:flex;align-items:center;gap:8px}
+.school .emblem{width:28px;height:28px;flex:none}
+/* 구성 방식 선택지: 자리 칸·범례·추천 칸 */
+:root{--s0:#9aa3b5;--s1:#2f6fdb;--s2:#e07b39;--s3:#2a9d8f;--s4:#8e5cd9;--s5:#c99400;--s6:#3f8f3a;--sm:#8d6e63;--sf:#d0567f}
+@media (prefers-color-scheme:dark){:root{--s0:#6c7487;--s1:#6f9bff;--s2:#ff9f5c;--s3:#4fc4b5;--s4:#b58cff;--s5:#f0c040;--s6:#6fcf68;--sm:#c4a295;--sf:#ff8fb5}}
+.opt.rich{flex-direction:row}
+.rh{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.rh b{font-size:16px}
+.total{margin-left:auto;font-weight:800;font-size:15px;color:var(--brand);background:var(--soft);border-radius:999px;padding:1px 10px}
+.seats{display:flex;gap:3px;margin:10px 0 8px}
+.seats i{flex:1;height:20px;border-radius:5px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px 2px 6px;white-space:nowrap}
+.legend span i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.legend span em{font-style:normal;font-weight:800}
+.legend span.fix{color:var(--sub)}
+.rec{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.rec .rt{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.rec .rt em{font-style:normal;color:var(--brand)}
+.rec ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.rec li{font-size:13px;background:var(--soft);border-radius:999px;padding:2px 10px;word-break:keep-all}
+.note{display:block;font-size:12.5px;color:var(--sub);line-height:1.5;margin-top:8px;word-break:keep-all}
+.texts p{background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px;white-space:pre-line}
+.dutybtn{display:block;width:100%;margin:8px 0 2px;font-size:14px;padding:8px}
+</style>
+<style>
+.ag{margin:26px 0 6px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.ag h2{margin:0 0 4px;font-size:17px}.ag p{margin:2px 0;font-size:13.5px;color:var(--sub);white-space:pre-line;word-break:keep-all}
+.it{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:var(--card)}
+.it h3{font-size:16px;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.it h3 .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+.it .facts{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 4px}
+.it .facts th,.it .facts td{border-top:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top;word-break:keep-all}
+.it .facts th{white-space:nowrap;color:var(--sub);font-weight:600;width:86px}
+.it .chk{margin:6px 0 2px;padding:8px 10px;border-radius:8px;background:var(--warnbg);font-size:13.5px;word-break:keep-all}
+.it .chk b{color:var(--warn)}
+.opts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts2 .opt{margin:0;flex:1 1 140px;padding:9px 10px;align-items:center}
+.opts2 .opt input{margin-top:0}
+.opts2.wide{flex-direction:column}.opts2.wide .opt{flex:1 1 auto}
+.it textarea{margin-top:8px;min-height:44px;font-size:14px;padding:9px 11px}
+.it.self{opacity:.65}.it.self .selfmsg{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--warn)}
+.it.miss{border-color:var(--bad)}
+.done-list{font-size:14px;margin:6px 0 0;padding-left:18px}.done-list li{margin:3px 0;word-break:keep-all}
+.sum-t{width:100%;border-collapse:collapse;font-size:14px}.sum-t td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;word-break:keep-all}.sum-t td:first-child{color:var(--sub);width:42%}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;font-size:13.5px;color:var(--sub)}
+.prog .bar{margin:4px 0 0}
+.who{font-size:14px;color:var(--sub);margin:-4px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="school"><svg class="emblem" viewBox="0 0 1205 1205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg><span>구월중학교 다면평가관리위원회</span></div>
+    <h1>2026 다면평가 정량평가 안건 의결</h1>
+    <div class="meta"><span id="badge" class="badge b-wait">위원 전용</span><span>위원 7명 · 나이스 개인번호로 확인</span></div>
+  </header>
+
+  <!-- 1. 본인 확인 -->
+  <div class="card vcard" id="stepVerify">
+    <h2>위원 본인 확인</h2>
+    <form id="fVerify" autocomplete="off">
+      <label class="f" for="nid">나이스 개인번호</label>
+      <div class="nidbox"><span class="pre">E</span><input type="text" id="nid" maxlength="9" inputmode="numeric" pattern="[0-9]*" placeholder="E 뒤 숫자 9자리" autocomplete="off"></div>
+      <div class="hint">다면평가관리위원회 위원 7명만 들어올 수 있어요. 개인번호는 확인에만 쓰고 저장하지 않아요.</div>
+      <button class="btn big" id="bVerify" type="submit">의결 시작</button>
+    </form>
+    <div id="mVerify"></div>
+  </div>
+
+  <!-- 2. 의결지 -->
+  <section id="stepBallot" class="hidden">
+    <div class="who" id="who"></div>
+    <div class="prog"><span id="progT"></span><div class="bar"><i id="progB" style="width:0"></i></div></div>
+
+    <details class="card more" open>
+      <summary>회의 개요와 기준 <span class="tap"></span></summary>
+      <div class="more-body">
+        <p><b>안건:</b> 정량평가에서 교사가 자동 값을 고친 항목의 인정 여부</p>
+        <p><b>근거:</b> 「2026 구월중 다면평가 정량평가 기준(최종)」 평가 영역·유의사항</p>
+        <ul>
+          <li>12. 1.(화) 08:30~12. 4.(금) 17:00 교사 본인 확인·수정·제출</li>
+          <li>대상 59명(정규 41, 기간제 18) 중 자동 값과 점수가 달라진 교사 13명</li>
+          <li>정량평가 기준(최종)에 맞는지로만 판단해 주세요.</li>
+          <li>본인이 당사자인 안건은 의결에서 빠집니다(회피).</li>
+        </ul>
+        <h4>사전 정리된 사항(의결 없음)</h4>
+        <ul id="preList"></ul>
+      </div>
+    </details>
+
+    <form id="fBallot"><div id="qs"></div></form>
+    <div class="card">
+      <label class="f" for="free">그 밖의 의견(선택)</label>
+      <textarea id="free" rows="3" placeholder="안건 외에 위원회에서 다룰 의견이 있으면 적어 주세요."></textarea>
+      <button class="btn" id="bNext" type="button">확인하고 제출</button>
+      <div id="mBallot"></div>
+    </div>
+  </section>
+
+  <!-- 3. 확인 -->
+  <div class="card hidden" id="stepConfirm">
+    <h2>내 의결 확인</h2>
+    <table class="sum-t" id="sum"></table>
+    <div class="row2"><button class="btn ghost" id="bBack" type="button">고치기</button><button class="btn" id="bSubmit" type="button">제출</button></div>
+    <div id="mConfirm"></div>
+  </div>
+
+  <!-- 4. 끝 -->
+  <div class="card hidden center" id="stepDone">
+    <div class="big">✅</div>
+    <h2 style="margin-top:12px">제출했어요</h2>
+    <p class="hint">회의 전까지는 같은 개인번호로 다시 들어와 고칠 수 있어요.</p>
+    <button type="button" class="btn ghost" id="bEdit">✏️ 의결 고치기</button>
+  </div>
+
+  <footer>구월중학교 다면평가관리위원회 · 문의 교무기획부</footer>
+</div>
+
+<script>
+// ── 안건 데이터(배포 때는 서버가 로그인 뒤에 내려줌) ──
+// 안건 내용은 위원 확인 뒤 서버가 내려준다(공개 저장소에 교사 이름·점수를 두지 않음)
+let CM = null;
+const API = 'https://script.google.com/macros/s/AKfycbxkwzKGcq4EG9DIWqHJKlNrIZ-0qFWrDJLqGnWLlj8fRYoF7NG2toC0TStH-qcWJjPihA/exec';
+let TOKEN = '';
+const ERR = { nid: 'E 뒤 숫자 9자리를 넣어 주세요.', nomatch: '등록된 개인번호가 아니에요. 다시 확인해 주세요.', notmember: '다면평가관리위원회 위원만 들어올 수 있어요.', locked: '틀린 시도가 많아 10분 동안 막혔어요. 잠시 뒤 다시 해 주세요.', token: '다시 로그인해 주세요.', expired: '1시간이 지나 다시 로그인해 주세요(고른 내용은 화면에 남아 있어요).', missing: '고르지 않은 안건이 있어요.', busy: '잠시 뒤 다시 눌러 주세요.', network: '서버에 연결하지 못했어요. 잠시 뒤 다시 해 주세요.', server: '서버 오류가 났어요. 교무기획부에 알려 주세요.' };
+async function call(action, data) {
+  try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, ...data }), redirect: 'follow' }); return await r.json(); }
+  catch (e) { return { ok: false, error: 'network' }; }
+}
+const emsg = (e) => ERR[e] || ERR.server;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let ME = '';
+const ALL = () => CM.agendas.flatMap((a) => a.items);
+const isSelf = (it) => it.who.split('·').includes(ME);
+
+function show(id) { ['stepVerify', 'stepBallot', 'stepConfirm', 'stepDone'].forEach((x) => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+function msg(id, t, k = 'err') { $(id).innerHTML = t ? `<div class="msg ${k}">${esc(t)}</div>` : ''; }
+
+function render() {
+  $('who').textContent = `${ME} 위원님, 안건마다 하나씩 골라 주세요. 의견 칸은 선택이에요.`;
+  $('preList').innerHTML = CM.pre.map((p) => `<li>${esc(p)}</li>`).join('');
+  $('qs').innerHTML = CM.agendas.map((a) => `
+    <div class="ag"><h2>${esc(a.no)}. ${esc(a.title)}</h2>${a.desc ? `<p>${esc(a.desc)}</p>` : ''}</div>
+    ${a.items.map((it) => itemHtml(it)).join('')}`).join('');
+  $('qs').querySelectorAll('input[type=radio]').forEach((r) => r.onchange = () => { mark(r.name); prog(); });
+  prog();
+}
+function itemHtml(it) {
+  const self = isSelf(it);
+  return `<div class="it${self ? ' self' : ''}" data-id="${it.id}">
+    <h3>${esc(it.who)} <span class="tag">${esc(it.tag || '')}</span></h3>
+    <table class="facts">${it.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td style="white-space:pre-line">${esc(v)}</td></tr>`).join('')}</table>
+    ${it.chk ? `<div class="chk"><b>검토할 점</b> ${esc(it.chk)}</div>` : ''}
+    ${self ? '<div class="selfmsg">본인 안건이라 의결에서 빠집니다.</div>' : `
+    <div class="opts2${it.opts.some((o) => o.length > 10) ? ' wide' : ''}">${it.opts.map((o, i) => `<label class="opt"><input type="radio" name="${it.id}" value="${esc(o)}"><span class="ot">${esc(o)}</span></label>`).join('')}</div>
+    <textarea name="${it.id}_c" rows="1" placeholder="의견(선택)"></textarea>`}
+  </div>`;
+}
+function mark(name) { $('qs').querySelectorAll(`input[name="${name}"]`).forEach((r) => r.closest('.opt').classList.toggle('on', r.checked)); const b = $('qs').querySelector(`.it[data-id="${name}"]`); if (b) b.classList.remove('miss'); }
+function need() { return ALL().filter((it) => !isSelf(it)); }
+function prog() {
+  const n = need(), d = n.filter((it) => $('qs').querySelector(`input[name="${it.id}"]:checked`)).length;
+  $('progT').textContent = `${d} / ${n.length} 안건 선택`;
+  $('progB').style.width = (n.length ? d / n.length * 100 : 0) + '%';
+}
+function collect() {
+  const ans = {}, miss = [];
+  need().forEach((it) => {
+    const r = $('qs').querySelector(`input[name="${it.id}"]:checked`);
+    const c = $('qs').querySelector(`textarea[name="${it.id}_c"]`).value.trim();
+    if (!r) miss.push(it.id); else ans[it.id] = { v: r.value, c };
+  });
+  return { ans, miss, free: $('free').value.trim() };
+}
+function fill(p) {
+  if (!p) return;
+  Object.entries(p.ans || {}).forEach(([id, a]) => {
+    const r = [...$('qs').querySelectorAll(`input[name="${id}"]`)].find((x) => x.value === a.v); if (r) { r.checked = true; mark(id); }
+    const t = $('qs').querySelector(`textarea[name="${id}_c"]`); if (t) t.value = a.c || '';
+  });
+  $('free').value = p.free || ''; prog();
+}
+
+$('fVerify').onsubmit = async (e) => {
+  e.preventDefault();
+  const nid = $('nid').value.replace(/\D/g, '');
+  if (nid.length !== 9) return msg('mVerify', '개인번호 E 뒤 숫자 9자리를 넣어 주세요.');
+  msg('mVerify', '확인 중…', 'info'); $('bStart') && ($('bStart').disabled = true);
+  const r = await call('cmlogin', { nid: 'E' + nid });
+  $('bStart') && ($('bStart').disabled = false);
+  if (!r.ok) return msg('mVerify', emsg(r.error));
+  msg('mVerify', ''); $('nid').value = '';
+  TOKEN = r.result.token; ME = r.result.name; CM = r.result.cm;
+  render(); if (r.result.prev) { fill(r.result.prev); msg('mBallot', `${r.result.prev.savedAt}에 낸 의결이에요. 고친 뒤 다시 제출하면 바뀌어요.`, 'info'); }
+  show('stepBallot');
+};
+$('bNext').onclick = () => {
+  const { ans, miss, free } = collect();
+  if (miss.length) {
+    miss.forEach((id) => $('qs').querySelector(`.it[data-id="${id}"]`).classList.add('miss'));
+    $('qs').querySelector(`.it[data-id="${miss[0]}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return msg('mBallot', `아직 고르지 않은 안건이 ${miss.length}개 있어요(빨간 테두리).`);
+  }
+  msg('mBallot', '');
+  $('sum').innerHTML = ALL().map((it) => `<tr><td>${esc(it.who)}</td><td>${isSelf(it) ? '<i>본인 안건 — 제외</i>' : `<b>${esc(ans[it.id].v)}</b>${ans[it.id].c ? `<br><small>${esc(ans[it.id].c)}</small>` : ''}`}</td></tr>`).join('')
+    + (free ? `<tr><td>그 밖의 의견</td><td>${esc(free)}</td></tr>` : '');
+  window.__draft = { ans, free };
+  show('stepConfirm');
+};
+$('bBack').onclick = () => show('stepBallot');
+$('bSubmit').onclick = async () => {
+  const b = $('bSubmit'); b.disabled = true; msg('mConfirm', '제출 중…', 'info');
+  const r = await call('cmsave', { token: TOKEN, ...window.__draft });
+  b.disabled = false;
+  if (!r.ok) return msg('mConfirm', emsg(r.error));
+  msg('mConfirm', ''); show('stepDone');
+};
+$('bEdit').onclick = () => { render(); fill(window.__draft); show('stepBallot'); };
+
+</script>
+</body>
+</html>
